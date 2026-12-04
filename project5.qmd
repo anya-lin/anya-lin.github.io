@@ -1,0 +1,147 @@
+---
+title: "Traffic Stops: The SQL"
+format:
+  html:
+    code-fold: true
+    code-summary: "Code"
+    theme:
+      - minty
+      - brand
+    css: styles.css
+    toc: false
+    page-layout: full
+
+
+execute:
+  warning: false
+  message: false
+---
+
+
+```{r}
+library(tidyverse)
+library(RMariaDB)
+
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+
+  RMariaDB::MariaDB(),
+
+  dbname = "traffic",
+
+  host = Sys.getenv("TRAFFIC_HOST"),
+
+  user = Sys.getenv("TRAFFIC_USER"),
+
+  password = Sys.getenv("TRAFFIC_PWD")
+
+)
+```
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT  *
+FROM ca_san_jose_2020_04_01;
+```
+
+```{sql}
+--| connection: con_traffic
+
+SELECT  *
+FROM ca_statewide_2023_01_26
+LIMIT 0, 3;
+```
+
+
+San Jose:
+```{sql}
+--| connection: con_traffic
+
+SELECT  subject_race, contraband_found,
+  COUNT(*) AS num_stops,
+  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops -- I asked AI how to do this line
+FROM ca_san_jose_2020_04_01
+WHERE search_conducted > 0 AND subject_race != 'NA'
+GROUP BY subject_race, contraband_found
+ORDER BY subject_race;
+```
+
+
+
+California as a whole:
+```{sql}
+--| connection: con_traffic
+
+SELECT  subject_race, contraband_found,
+  COUNT(*) AS num_stops,
+  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops -- I asked AI how to do this line
+FROM ca_statewide_2023_01_26
+WHERE search_conducted > 0 AND subject_race != 'NA'
+GROUP BY subject_race, contraband_found
+ORDER BY subject_race;
+```
+
+
+
+
+
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT  subject_race,
+  COUNT(*) AS num_stops, COUNT(*) / 152834 AS prop_stops
+FROM ca_san_jose_2020_04_01
+GROUP BY subject_race
+ORDER BY num_stops DESC;
+```
+
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT  subject_race,
+  COUNT(*) AS num_stops, COUNT(*) / 12642 AS prop_stops
+FROM ca_san_jose_2020_04_01
+WHERE use_of_force_reason = 'officer safety concerns'
+GROUP BY subject_race
+ORDER BY num_stops DESC;
+```
+
+
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "new_table"
+
+
+SELECT  subject_race, 
+  date, 
+  COUNT(*) AS num_stops
+FROM ca_san_jose_2020_04_01
+WHERE use_of_force_reason = 'officer safety concerns'
+GROUP BY subject_race, date;
+```
+
+
+I was interested in how this trend changed overtime, so 
+```{r}
+new_table |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
+  geom_point() + labs(
+    title = "Daily Traffic Stops From 2014-2018",
+    x = "Date",
+    y = "Number of Stops Per Day",
+    color = "Race"
+  )
+```
+
+
+
+```{r}
+dbDisconnect(con_traffic, shutdown = TRUE)
+```
