@@ -51,6 +51,13 @@ FROM ca_san_jose_2020_04_01;
 --| connection: con_traffic
 
 SELECT  *
+FROM ca_san_francisco_2020_04_01;
+```
+
+```{sql}
+--| connection: con_traffic
+
+SELECT  *
 FROM ca_statewide_2023_01_26
 LIMIT 0, 3;
 ```
@@ -70,19 +77,6 @@ ORDER BY subject_race;
 ```
 
 
-
-California as a whole:
-```{sql}
---| connection: con_traffic
-
-SELECT  subject_race, contraband_found,
-  COUNT(*) AS num_stops,
-  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops -- I asked AI how to do this line
-FROM ca_statewide_2023_01_26
-WHERE search_conducted > 0 AND subject_race != 'NA'
-GROUP BY subject_race, contraband_found
-ORDER BY subject_race;
-```
 
 
 
@@ -117,7 +111,7 @@ ORDER BY num_stops DESC;
 
 ```{sql}
 --| connection: con_traffic
---| output.var: "new_table"
+--| output.var: "force_officer_concerns"
 
 
 SELECT  subject_race, 
@@ -129,16 +123,128 @@ GROUP BY subject_race, date;
 ```
 
 
+```{sql}
+--| connection: con_traffic
+--| output.var: "prop_force_officer_concerns"
+
+
+SELECT  subject_race, 
+  date, 
+  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops 
+FROM ca_san_jose_2020_04_01
+WHERE use_of_force_reason = 'officer safety concerns' AND subject_race != 'NA' AND subject_race != 'other'
+GROUP BY subject_race, date;
+```
+
+
 I was interested in how this trend changed overtime, so 
 ```{r}
-new_table |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
+force_officer_concerns |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
   geom_point() + labs(
-    title = "Daily Traffic Stops From 2014-2018",
+    title = "Daily Stops With Use of Force due to Officer Saftey Concerns From 2014-2018",
     x = "Date",
     y = "Number of Stops Per Day",
     color = "Race"
   )
 ```
+
+
+
+```{r}
+prop_force_officer_concerns |> ggplot(aes(x = date, y = prop_stops, color = subject_race)) +
+  geom_line() + labs(
+    title = "Daily Stops With Use of Force due to Officer Saftey Concerns (2014-2018)",
+    x = "Date",
+    y = "Proportion of Stops Per Day",
+    color = "Race"
+  )
+```
+
+```{r}
+prop_force_officer_concerns |> ggplot(aes(x = subject_race, y = prop_stops, color = subject_race)) +
+  geom_boxplot() + labs(
+    title = "Daily Stops With Use of Force due to Officer Saftey Concerns (2014-2018)",
+    x = "Date",
+    y = "Proportion of Stops Per Day",
+    color = "Race"
+  )
+```
+
+
+
+
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "contraband_proportions"
+
+SELECT  subject_race, contraband_found,
+  COUNT(*) AS num_stops
+FROM ca_san_jose_2020_04_01
+WHERE search_conducted > 0 AND subject_race != 'NA'
+GROUP BY subject_race, contraband_found;
+```
+
+
+```{r}
+contraband_proportions |> ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +
+  geom_col(position = "fill") + labs(
+    title = "SJ Proportion of Stops with Contraband Found in Conducted Searches (2014-2018)",
+    x = "Race",
+    y = "Number of Stops",
+    color = "Contraband Found"
+  )
+```
+
+
+
+
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "sf_contraband_proportions"
+
+SELECT  subject_race, contraband_found,
+  COUNT(*) AS num_stops
+FROM ca_san_francisco_2020_04_01
+WHERE search_conducted > 0 AND subject_race != 'NA'
+GROUP BY subject_race, contraband_found;
+```
+
+
+
+
+```{r}
+sf_contraband_proportions |> ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +
+  geom_col(position = "fill") + labs(
+    title = "Sf Proportion of Stops with Contraband Found in Conducted Searches (2014-2018)",
+    x = "Race",
+    y = "Number of Stops",
+    color = "Contraband Found"
+  )
+```
+
+
+
+
+San Fransisco:
+```{sql}
+--| connection: con_traffic
+
+SELECT  subject_race, contraband_found,
+  COUNT(*) AS num_stops,
+  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops -- I asked AI how to do this line
+FROM ca_san_francisco_2020_04_01
+WHERE search_conducted > 0 AND subject_race != 'NA'
+GROUP BY subject_race, contraband_found
+ORDER BY subject_race;
+```
+
+
+
+
+
+
 
 
 

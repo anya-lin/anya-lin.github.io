@@ -195,9 +195,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>According to Santa Clara County, “For decades, Santa Clara County has stood as a welcoming, inclusive place for everyone.” It aims to “continue to serve as a safety net for those who need it most, regardless of immigration or economic status, religion, country of origin, [or] nationality.” Thus, if this is to be upheld, I would expect to see equal treatment of people of all races under the law.</p>
-<p>As of 2026, Santa Clara County’s population is 44% Asian, 25.6% White (non Hispanic or Latino), 24.9% Hispanic or Latino of any race, 5.6% Two or more races, 2.8% Black or African American, 2.7% American Indian/Alaska Native and 0.5% Native Hawaiian/Pacific Islander. I am interested in if these numbers are similar to the proportions of people who are stopped in traffic.</p>
-<p>First, I am interested in determining the race and gender of those most commonly stopped in a traffic stop.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -505,8 +502,312 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  <span class="op">*</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_statewide_2023_01_26</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Displaying records 1 - 10</caption>
+<colgroup>
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 7%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 6%">
+<col style="width: 3%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">raw_row_number</th>
+<th style="text-align: left;">date</th>
+<th style="text-align: left;">time</th>
+<th style="text-align: left;">location</th>
+<th style="text-align: right;">lat</th>
+<th style="text-align: right;">lng</th>
+<th style="text-align: left;">district</th>
+<th style="text-align: right;">subject_age</th>
+<th style="text-align: left;">subject_race</th>
+<th style="text-align: left;">subject_sex</th>
+<th style="text-align: left;">type</th>
+<th style="text-align: right;">arrest_made</th>
+<th style="text-align: right;">citation_issued</th>
+<th style="text-align: right;">warning_issued</th>
+<th style="text-align: left;">outcome</th>
+<th style="text-align: right;">contraband_found</th>
+<th style="text-align: right;">search_conducted</th>
+<th style="text-align: right;">search_vehicle</th>
+<th style="text-align: left;">search_basis</th>
+<th style="text-align: left;">reason_for_stop</th>
+<th style="text-align: left;">raw_search_vehicle_description</th>
+<th style="text-align: left;">raw_result_of_contact_description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">869921</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:01:00</td>
+<td style="text-align: left;">MASONIC AV &amp; FELL ST</td>
+<td style="text-align: right;">37.77300</td>
+<td style="text-align: right;">-122.4459</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">asian/pacific islander</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">warning</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Warning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">869922</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:01:00</td>
+<td style="text-align: left;">GEARY&amp;10TH AV</td>
+<td style="text-align: right;">37.78090</td>
+<td style="text-align: right;">-122.4686</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">869923</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:15:00</td>
+<td style="text-align: left;">SUTTER N OCTAVIA ST</td>
+<td style="text-align: right;">37.78692</td>
+<td style="text-align: right;">-122.4267</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">hispanic</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">869924</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:18:00</td>
+<td style="text-align: left;">3RD ST &amp; DAVIDSON</td>
+<td style="text-align: right;">37.74638</td>
+<td style="text-align: right;">-122.3920</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">hispanic</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">warning</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Warning</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">869925</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:19:00</td>
+<td style="text-align: left;">DIVISADERO ST. &amp; BUSH ST.</td>
+<td style="text-align: right;">37.78635</td>
+<td style="text-align: right;">-122.4400</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">869926</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:30:00</td>
+<td style="text-align: left;">3RD ST AND GALVEZ AVE</td>
+<td style="text-align: right;">37.74108</td>
+<td style="text-align: right;">-122.3884</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">869927</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:30:00</td>
+<td style="text-align: left;">COLUMBUS AND BROADWAY</td>
+<td style="text-align: right;">37.79787</td>
+<td style="text-align: right;">-122.4067</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">hispanic</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Moving Violation</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">869928</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">00:35:00</td>
+<td style="text-align: left;">INGALLS &amp; QUESADA</td>
+<td style="text-align: right;">37.72912</td>
+<td style="text-align: right;">-122.3840</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">869929</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">01:00:00</td>
+<td style="text-align: left;">17TH ST &amp; BRYANT ST</td>
+<td style="text-align: right;">37.76432</td>
+<td style="text-align: right;">-122.4104</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Mechanical or Non-Moving Violation (V.C.)</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">869930</td>
+<td style="text-align: left;">2014-08-01</td>
+<td style="text-align: left;">01:00:00</td>
+<td style="text-align: left;">FULTON ST. &amp; FUNSTON AV.</td>
+<td style="text-align: right;">37.77317</td>
+<td style="text-align: right;">-122.4713</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">white</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left;">vehicular</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">citation</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Moving Violation</td>
+<td style="text-align: left;">No Search</td>
+<td style="text-align: left;">Citation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  <span class="op">*</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_statewide_2023_01_26</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -642,13 +943,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops <span class="co">-- I asked AI how to do this line</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> subject_race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops <span class="co">-- I asked AI how to do this line</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> subject_race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -721,94 +1022,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">5139</td>
 <td style="text-align: right;">0.8016</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p>California as a whole:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops <span class="co">-- I asked AI how to do this line</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_statewide_2023_01_26</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> subject_race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Displaying records 1 - 10</caption>
-<thead>
-<tr class="header">
-<th style="text-align: left;">subject_race</th>
-<th style="text-align: right;">contraband_found</th>
-<th style="text-align: right;">num_stops</th>
-<th style="text-align: right;">prop_stops</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">asian/pacific islander</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">40632</td>
-<td style="text-align: right;">0.9612</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">asian/pacific islander</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">568</td>
-<td style="text-align: right;">0.0134</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">asian/pacific islander</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1074</td>
-<td style="text-align: right;">0.0254</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">black</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">111137</td>
-<td style="text-align: right;">0.9490</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">black</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">2104</td>
-<td style="text-align: right;">0.0180</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">black</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">3869</td>
-<td style="text-align: right;">0.0330</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">hispanic</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">493557</td>
-<td style="text-align: right;">0.9650</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">hispanic</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10796</td>
-<td style="text-align: right;">0.0211</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">hispanic</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">7109</td>
-<td style="text-align: right;">0.0139</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">other</td>
-<td style="text-align: right;">NA</td>
-<td style="text-align: right;">44400</td>
-<td style="text-align: right;">0.9470</td>
 </tr>
 </tbody>
 </table>
@@ -923,7 +1136,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </div>
 </div>
-<div class="cell" data-output.var="new_table">
+<div class="cell" data-output.var="force_officer_concerns">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a></span>
@@ -935,22 +1148,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, <span class="dt">date</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<div class="cell" data-output.var="prop_force_officer_concerns">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, </span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">date</span>, </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> use_of_force_reason <span class="op">=</span> <span class="st">'officer safety concerns'</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'other'</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, <span class="dt">date</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <p>I was interested in how this trend changed overtime, so</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>new_table <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> num_stops, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">labs</span>(</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Daily Traffic Stops From 2014-2018"</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Stops Per Day"</span>,</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race"</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>force_officer_concerns <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> num_stops, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">labs</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Daily Stops With Use of Force due to Officer Saftey Concerns From 2014-2018"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Stops Per Day"</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race"</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project5_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project5_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -958,7 +1183,191 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>prop_force_officer_concerns <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> date, <span class="at">y =</span> prop_stops, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">labs</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Daily Stops With Use of Force due to Officer Saftey Concerns (2014-2018)"</span>,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Proportion of Stops Per Day"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="project5_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>prop_force_officer_concerns <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> subject_race, <span class="at">y =</span> prop_stops, <span class="at">color =</span> subject_race)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span> <span class="fu">labs</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Daily Stops With Use of Force due to Officer Saftey Concerns (2014-2018)"</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Date"</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Proportion of Stops Per Day"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Race"</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="project5_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-output.var="contraband_proportions">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>contraband_proportions <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> subject_race, <span class="at">y =</span> num_stops, <span class="at">fill =</span> <span class="fu">as.factor</span>(contraband_found))) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span> <span class="fu">labs</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"SJ Proportion of Stops with Contraband Found in Conducted Searches (2014-2018)"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Race"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Stops"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Contraband Found"</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="project5_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-output.var="sf_contraband_proportions">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>sf_contraband_proportions <span class="sc">|&gt;</span> <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> subject_race, <span class="at">y =</span> num_stops, <span class="at">fill =</span> <span class="fu">as.factor</span>(contraband_found))) <span class="sc">+</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"fill"</span>) <span class="sc">+</span> <span class="fu">labs</span>(</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Sf Proportion of Stops with Contraband Found in Conducted Searches (2014-2018)"</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Race"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Stops"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Contraband Found"</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="project5_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>San Fransisco:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, contraband_found,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops <span class="co">-- I asked AI how to do this line</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> search_conducted <span class="op">&gt;</span> <span class="dv">0</span> <span class="kw">AND</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, contraband_found</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> subject_race;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Displaying records 1 - 10</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">subject_race</th>
+<th style="text-align: right;">contraband_found</th>
+<th style="text-align: right;">num_stops</th>
+<th style="text-align: right;">prop_stops</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">asian/pacific islander</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1828</td>
+<td style="text-align: right;">0.6389</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">asian/pacific islander</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1033</td>
+<td style="text-align: right;">0.3611</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">black</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">21439</td>
+<td style="text-align: right;">0.9076</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">black</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2183</td>
+<td style="text-align: right;">0.0924</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hispanic</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10280</td>
+<td style="text-align: right;">0.8982</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hispanic</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1165</td>
+<td style="text-align: right;">0.1018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">other</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2985</td>
+<td style="text-align: right;">0.7968</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">other</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">761</td>
+<td style="text-align: right;">0.2032</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">white</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8873</td>
+<td style="text-align: right;">0.7579</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">white</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2834</td>
+<td style="text-align: right;">0.2421</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 
