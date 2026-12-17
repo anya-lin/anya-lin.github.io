@@ -12,6 +12,7 @@ website:
       - project3.qmd
       - project4.qmd
       - project5.qmd
+      - ppresentation.qmd
       - text: Data Viz
         menu:
           - href: tidy1.qmd

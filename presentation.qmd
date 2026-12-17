@@ -1,0 +1,221 @@
+---
+title: "Avoiding Eating Meat at Pomona"
+author: "Anya Lin"
+subtitle: "12/18/2026"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Collins has 0 redeeming qualities
+
+- They messed up a quesadilla my first year
+- I have refused to go there since
+
+## I have reciepts
+
+- I collected data
+- Every meal I have eaten at the 5Cs
+- Which dining hall
+
+## Meals in first 2 years
+
+```{r}
+
+library(tidyverse)
+
+unclean_dh_data <- read.csv("first_4_sem_dininghall_data.csv")
+
+
+clean_dh <- unclean_dh_data |>
+  mutate(date = (mdy(date))) |>
+  filter(place %in%  
+  c("Frank", "Frary", "Malott", "Collins", "The Hoch", "McConnell", "Oldenborg")) |>
+  group_by(place) |>
+  summarize(counts = n()) |>
+  mutate(place = fct_reorder(place, counts))
+
+
+ggplot(clean_dh, aes(x = place, y = counts, fill = place)) +
+  geom_col() +
+  labs( 
+  x = "", y = "Total Meals at Dining Hall") + theme_minimal() + theme(legend.position = "none") + coord_flip() +
+  scale_fill_manual(values = c("Frank" = "#4c85e0", "Frary" = "#0d46a1", "Malott" = "#056603", "Collins" = "#700620", "The Hoch" = "#ded03c", "McConnell" = "#db7f2e", "Oldenborg" = "#5ed1db"))
+```
+
+
+## Between first and second years...
+
+- Took philosophy class
+- Decided to stop eating meat for a year
+- Noticed that it can be difficult to avoid eating meat at Pomona
+
+## Question:
+
+Do I personally tend to eat at Pomona less frequently when I have a dietary restriction of not eating meat?
+
+## EDA
+
+```{r}
+unclean_dh_data <- read.csv("first_4_sem_dininghall_data.csv")
+
+
+clean_dh_meat <- unclean_dh_data |>
+  mutate(date = (mdy(date))) |>
+  filter(place %in%  
+  c("Frank", "Frary", "Malott", "Collins", "The Hoch", "McConnell", "Oldenborg")) |>
+  filter(date < mdy("09/13/2025")) |>
+  group_by(place) |>
+  summarize(counts = n()) |>
+  mutate(place = fct_reorder(place, counts))
+
+
+ggplot(clean_dh_meat, aes(x = place, y = counts, fill = place)) +
+  geom_col() +
+  labs(title = "Meals at Dining Halls While Eating Meat", 
+  x = "", y = "Total Meals at Dining Hall") + theme_minimal() + theme(legend.position = "none") + coord_flip() +
+  scale_fill_manual(values = c("Frank" = "#4c85e0", "Frary" = "#0d46a1", "Malott" = "#056603", "Collins" = "#700620", "The Hoch" = "#ded03c", "McConnell" = "#db7f2e", "Oldenborg" = "#5ed1db"))
+```
+
+## EDA
+
+```{r}
+#| label: no-meat-dining-hall-visits
+#| fig-alt: "Bar chart showing the number of times I ate at a specific dining hall at the 5Cs while not eating meat. We see that I ate at a non-Pomona dining hall most frequently, followed by a Pomona dining hall, and then a non-Pomona dining hall."
+#| warning: false
+
+
+clean_dh_no_meat <- unclean_dh_data |>
+  mutate(date = (mdy(date))) |>
+  filter(place %in%  
+  c("Frank", "Frary", "Malott", "Collins", "The Hoch", "McConnell", "Oldenborg")) |>
+  filter(date >= mdy("09/13/2025")) |>
+  group_by(place) |>
+  summarize(counts = n()) |>
+  mutate(place = fct_reorder(place, counts))
+
+
+ggplot(clean_dh_no_meat, aes(x = place, y = counts, fill = place)) +
+  geom_col() +
+  labs(title = "Meals at Dining Halls While Not Eating Meat", 
+  x = "", y = "Total Meals at Dining Hall") + theme_minimal() + theme(legend.position = "none") + coord_flip() +
+  scale_fill_manual(values = c("Frank" = "#4c85e0", "Frary" = "#0d46a1", "Malott" = "#056603", "Collins" = "#700620", "The Hoch" = "#ded03c", "McConnell" = "#db7f2e", "Oldenborg" = "#5ed1db"))
+```
+
+## EDA
+
+
+```{r}
+#| label: pomona-non-pomona-proportion-spread-comparison
+#| fig-alt: "Box and whisker plot showing the spread of proportion of times I ate at Pomona each week while I was eating meat vs while I was not eating meat. We see that the median proportion of meals I would eat at Pomona per week while I was eating meat was higher than the median proportion when I was not eating meat."
+#| warning: false
+
+
+semi_clean_dh_no_summer <- unclean_dh_data |>
+  mutate(week_of = floor_date(mdy(date), unit = "week")) |>
+  filter(!between(week_of, mdy("7/13/2025"), mdy("8/17/2025"))) |>
+  group_by(week_of) |>
+  summarize(on_camp = sum(place %in% c("Frank", "Frary", "Oldenborg", "Coop Fountain")), on_camp_prop = on_camp/n()) |>
+  mutate(pesc = if_else(week_of >= mdy("09/13/2025"), "Not Eating Meat", "Eating Meat"))
+
+
+ggplot(semi_clean_dh_no_summer, aes(x = on_camp_prop, y = pesc, color = pesc)) +
+  geom_boxplot() +
+  labs(title = "On-Pomona Meals Per Week (In-Session Academic Year Only)", 
+  x = "Proportion of Meals at Pomona Per Week", y = "") + theme_minimal() + theme(legend.position = "none")
+
+```
+
+## EDA
+```{r}
+semi_clean_dh_no_summer |>
+  group_by(pesc) |>
+  summarize(ave_prop = mean(on_camp_prop))
+
+semi_clean_dh_no_summer |>
+  group_by(pesc) |>
+  summarize(ave_prop = mean(on_camp_prop)) |>
+  summarize(ave_diff = diff(ave_prop))
+```
+
+- When I was eating meat, I on average ate at Pomona for 0.515 of my meals each week
+- 0.423 when not eating meat
+- Difference in proportions is 0.0917
+
+## Random chance?
+- Simulate 1000 of me
+
+- Null hypothesis: no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat
+- Alternative hypothesis: there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat
+
+
+## Random chance?
+- I previously calculated the proportion of meals I ate on Pomona each week for 66 weeks
+- permute_data() function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks I was not
+- Map this function 1000 times
+
+```{r}
+permute_data <- function(rep, data) {
+  data |>
+    select(pesc, on_camp_prop) |>
+    mutate(on_camp_permute = sample(on_camp_prop, replace = FALSE)) |>
+    group_by(pesc) |>
+    summarize(obs_ave = mean(on_camp_prop),
+    permute_ave = mean(on_camp_permute),
+    ) |>
+    summarize(
+      obs_ave_diff = diff(obs_ave),
+      permute_ave_diff = diff(permute_ave),
+    )
+}
+```
+
+
+## Random chance?
+```{r}
+#| label: null-sampling-distribution
+#| fig-alt: "Histogram showing the simulated null sampling distribution of the average difference in the proportion of times I ate at Pomona when I was eating meat and when I was not. We see that results as or more extreme as those we observed are very unlikely."
+#| warning: false
+
+
+set.seed(16)
+permute_stats <-
+  map(c(1:1000), permute_data, data = semi_clean_dh_no_summer) |>
+  list_rbind()
+
+permute_stats |>
+  ggplot(aes(x = permute_ave_diff)) +
+  geom_histogram() +
+  geom_vline(aes(xintercept = obs_ave_diff), color = "#2aaaa2") + 
+  theme_minimal() +
+  labs(title = "Null Sampling Distribution of Proportions", 
+  x = "Difference in Proportion of Meals at Pomona Per Week Whan Eating Meat vs When Not", y = "Trials with this Difference in Proportion")
+
+```
+
+
+```{r}
+permute_stats |>
+  summarize(
+    p_val = mean(permute_ave_diff < obs_ave_diff)
+  )
+```
+
+## Conclusion
+- Reject null hypothesis
+
+## Conclusion
+- Reject null hypothesis
+- Philosophy classes are great!
+
+## Conclusion
+- Reject null hypothesis
+- Philosophy classes are great!
+- Do not go to Collins (they close at 6:30pm on weekends now???)

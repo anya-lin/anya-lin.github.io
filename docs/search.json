@@ -61,5 +61,131 @@
     "title": "The SQL",
     "section": "",
     "text": "Code\nlibrary(tidyverse)\nlibrary(RMariaDB)\n\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n\n  RMariaDB::MariaDB(),\n\n  dbname = \"traffic\",\n\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n\n)\n\n\nI am interested in how police officers in the Bay Area conduct traffic stops. I am focusing on San Fracisco and San Jose. Specifically, I am wondering if after stopping someone, the SJPD and SFPD tend to be harsher towards Black and Hispanic people when compared to White people. To do this, I am using the data from the “ca_statewide_2023_01_26,” “ca_san_jose_2020_04_01,” and “ca_san_francisco_2020_04_01” data tables from the Stanford Open Policing Project.\nFirst, to get an idea of the data, I created one plot for the SJPD and one for the SFPD. These plots show the number of times someone from a certain race was stopped for every day we have data for. I also created a plot for the entire state of California to see how SJ and SF compare to the state in terms of raw numbers of stops.\n\n\nCode\n\nSELECT  subject_race, \n  date, \n  COUNT(*) AS num_stops\nFROM ca_statewide_2023_01_26\nGROUP BY subject_race, date;\n\n\n\n\nCode\n\nSELECT  subject_race, \n  date, \n  COUNT(*) AS num_stops\nFROM ca_san_jose_2020_04_01\nGROUP BY subject_race, date;\n\n\n\n\nCode\nca_how_many_stops |&gt; ggplot(aes(x = date, y = num_stops, color = subject_race)) +\n  geom_point() + labs(\n    title = \"Daily Stops in California From ~2010-2016\",\n    x = \"Date\",\n    y = \"Number of Stops Per Day\",\n    color = \"Race\"\n  )\n\n\n\n\n\n\n\n\n\nThis plot suggests that on any given day, a White person is the most likely to be stopped at a traffic stop in the state of California, followed by a Hispanic person. It is not as clear how likely it is for a Black or an AAPI person to be stopped, but it is much less likely for them to be stopped than a White or Hispanic person.\nThe following plots zoom in on stops made by the SJPD or SFPD:\n\n\nCode\nsj_how_many_stops |&gt; ggplot(aes(x = date, y = num_stops, color = subject_race)) +\n  geom_point() + labs(\n    title = \"Daily Stops by SJPD From ~2014-2018\",\n    x = \"Date\",\n    y = \"Number of Stops Per Day\",\n    color = \"Race\"\n  )\n\n\n\n\n\n\n\n\n\n\n\nCode\n\nSELECT  subject_race, \n  date, \n  COUNT(*) AS num_stops\nFROM ca_san_francisco_2020_04_01\nGROUP BY subject_race, date;\n\n\n\n\nCode\nsf_how_many_stops |&gt; ggplot(aes(x = date, y = num_stops, color = subject_race)) +\n  geom_point() + labs(\n    title = \"Daily Stops by SFPD From ~2007-2017\",\n    x = \"Date\",\n    y = \"Number of Stops Per Day\",\n    color = \"Race\"\n  )\n\n\n\n\n\n\n\n\n\nThese plots suggest that White people are the most likely to get stopped in a traffic stop by the SFPD, but Hispanic people are most likely to get stopped in a traffic stop by the SJPD. This seems a little strange, since (using 2016 because it is in both data sets), while it is true that White people made up a larger proportion of the population in San Fransisco in 2016: 42.0% White and 15.1% Hispanic (San Francisco County), White people also made up a larger share of the population of San Jose in 2016: 31.8% White and 24.6% Hispanic population (Data Commons by Google). Though compared to San Francisco, Hispanic people made up more of the population in San Jose, if everyone were equally likely to be stopped in a Traffic Stop, we would still expect more White people than Hispanic people to be stopped in San Jose.\nAlso interestingly, it seems like overtime, SJPD may have trended towards stopping fewer Hispanic people and SFPD may have trended towards stopping fewer White people (though these graphs are very condensed, so it is hard to know for sure just by looking at them).\nTo clearly see the proportions of people from all races that were stopped by both police forces, we can look at the following SQL tables:\nThis table shows the number of people of each race who have been stopped in a traffic stop by the SJPD in the data set. The “prop_stops” column tells us the proportion of traffic stops where the given race of person was stopped vs all people stopped in traffic stops.\n\n\nCode\nSELECT  subject_race,\n  COUNT(*) AS num_stops, COUNT(*) / 152834 AS prop_stops\nFROM ca_san_jose_2020_04_01\nGROUP BY subject_race\nORDER BY num_stops DESC;\n\n\n\n6 records\n\n\nsubject_race\nnum_stops\nprop_stops\n\n\n\n\nhispanic\n79885\n0.5227\n\n\nwhite\n26341\n0.1724\n\n\nasian/pacific islander\n16062\n0.1051\n\n\nblack\n13538\n0.0886\n\n\nother\n11523\n0.0754\n\n\nNA\n5485\n0.0359\n\n\n\n\n\nThis table shows the adjacent numbers for people stopped by the SFPD in the data set:\n\n\nCode\nSELECT  subject_race,\n  COUNT(*) AS num_stops, COUNT(*) / 905070 AS prop_stops\nFROM ca_san_francisco_2020_04_01\nGROUP BY subject_race\nORDER BY num_stops DESC;\n\n\n\n5 records\n\n\nsubject_race\nnum_stops\nprop_stops\n\n\n\n\nwhite\n372318\n0.4114\n\n\nasian/pacific islander\n157684\n0.1742\n\n\nblack\n152196\n0.1682\n\n\nhispanic\n116014\n0.1282\n\n\nother\n106858\n0.1181\n\n\n\n\n\nThis confirms that in San Jose, though Hispanic people do not make up a majority of the population, the SJPD stops Hispanic people in traffic stops a majority of times. San Francsisco does not seem to have this discrepancy between the proportion of Hispanic people in the San Francisco population and the proportion of traffic stops that stop Hispanic people.\nThough it is strange that the SJPD has this discrepancy in proportions of who they choose to stop, I am more interested in what happens after a traffic stop has started. Do the SJPD and SFPD treat everyone with the same level of harshness?\nTo compare the two regions, I will look at the times where a traffic stop resulted in the officer conducting a search.\nFirst, looking at the SJPD’s data, this table tells us the number of times that officers chose to or to not conduct a search (when “search_conducted” is 0, no search was conducted, and when “search_conducted” is 1, a search was conducted). The “prop_stops” column tells us the proportion of times that a search was conducted when the SJPD stopped a person of the given race.\n\n\nCode\nSELECT  subject_race, search_conducted,\n  COUNT(*) AS num_stops,\n  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops -- I asked AI how to do this line\nFROM ca_san_jose_2020_04_01\nWHERE subject_race != 'NA' AND search_conducted IS NOT NULL\nGROUP BY subject_race, search_conducted\nORDER BY subject_race;\n\n\n\nDisplaying records 1 - 10\n\n\nsubject_race\nsearch_conducted\nnum_stops\nprop_stops\n\n\n\n\nasian/pacific islander\n0\n13789\n0.8648\n\n\nasian/pacific islander\n1\n2155\n0.1352\n\n\nblack\n0\n9011\n0.6720\n\n\nblack\n1\n4398\n0.3280\n\n\nhispanic\n0\n52254\n0.6580\n\n\nhispanic\n1\n27157\n0.3420\n\n\nother\n0\n7327\n0.8232\n\n\nother\n1\n1574\n0.1768\n\n\nwhite\n0\n19713\n0.7546\n\n\nwhite\n1\n6411\n0.2454\n\n\n\n\n\nThis table suggests that after stopping a person, the SJPD are most likely to conduct a search on a Hispanic person, then on a Black person, then on a White person, and then on an AAPI person.\nThis table tells us the adjacent numbers for the SFPD:\n\n\nCode\nSELECT  subject_race, search_conducted,\n  COUNT(*) AS num_stops,\n  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops\nFROM ca_san_francisco_2020_04_01\nWHERE subject_race != 'NA'\nGROUP BY subject_race, search_conducted\nORDER BY subject_race;\n\n\n\nDisplaying records 1 - 10\n\n\nsubject_race\nsearch_conducted\nnum_stops\nprop_stops\n\n\n\n\nasian/pacific islander\n0\n154823\n0.9819\n\n\nasian/pacific islander\n1\n2861\n0.0181\n\n\nblack\n0\n128574\n0.8448\n\n\nblack\n1\n23622\n0.1552\n\n\nhispanic\n0\n104569\n0.9013\n\n\nhispanic\n1\n11445\n0.0987\n\n\nother\n0\n103112\n0.9649\n\n\nother\n1\n3746\n0.0351\n\n\nwhite\n0\n360611\n0.9686\n\n\nwhite\n1\n11707\n0.0314\n\n\n\n\n\nThis table suggests that after stopping a person, the SFPD are most likely to conduct a search on a Black person, then on a Hispanic person, then on an AAPI person, and then on a White person.\nComparing the proportions from the two tables suggests that the SJPD are in general more likely to conduct searches.\nIn order to determine if the higher number of searches happened to Black and Hispanic people unfairly, I want to look at how many of these searches found contraband. My theory is that if the officers are harsher towards Black and Hispanic people, then the proportion of times that officers find contraband when conducting a search will be lower for Black and Hispanic people than White people, since this would imply that officers are more likely to conduct searches on Black and Hispanic people based on less evidence. Thus, the following bar charts show the proportion of times contraband was found when officers on the SJPD or SFPD chose to do a search.\n\n\nCode\nSELECT  subject_race, contraband_found,\n  COUNT(*) AS num_stops\nFROM ca_san_jose_2020_04_01\nWHERE search_conducted &gt; 0 AND subject_race != 'NA'\nGROUP BY subject_race, contraband_found;\n\n\n\n\nCode\nsj_contraband_info |&gt; ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +\n  geom_col(position = \"fill\") + labs(\n    title = \"SJ Proportion of Contraband Found in Conducted Searches (2014-2018)\",\n    x = \"Race\",\n    y = \"Proportion of Searches with Contraband Found\",\n    fill = \"Contraband Found\"\n  )\n\n\n\n\n\n\n\n\n\n\n\nCode\nSELECT  subject_race, contraband_found,\n  COUNT(*) AS num_stops\nFROM ca_san_francisco_2020_04_01\nWHERE search_conducted &gt; 0 AND subject_race != 'NA'\nGROUP BY subject_race, contraband_found;\n\n\n\n\nCode\nsf_contraband_info |&gt; ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +\n  geom_col(position = \"fill\") + labs(\n    title = \"SF Proportion of Contraband Found in Conducted Searches (2007-2017)\",\n    x = \"Race\",\n    y = \"Proportion of Searches with Contraband Found\",\n    fill = \"Contraband Found\"\n  )\n\n\n\n\n\n\n\n\n\nThere is not anything immediately suspicious with SJPD’s plots, as there seems to be a similar chance of finding contraband when conducting a search for all races. However, it does look like the proportion of searches where the SFPD find contraband is significantly smaller for Black and Hispanic people vs AAPI and White people, suggesting that the SFPD likely treats Black and Hispanic people harsher than White people at traffic stops.\nTo do one more investigation, I am interested in what the results of traffic stops tend to be for different races when stopped by the SFPD.\n\n\nCode\n\nSELECT  subject_race, raw_result_of_contact_description,\n  COUNT(*) AS num_stops,\n  COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY subject_race) AS prop_stops\nFROM ca_san_francisco_2020_04_01\nWHERE subject_race != 'NA' AND raw_result_of_contact_description IN (\"Citation\", \"In Custody Arrest\", \"Incident Report\", \"Warning\")\nGROUP BY subject_race, raw_result_of_contact_description\nORDER BY prop_stops DESC;\n\n\n\n\nCode\nsf_results |&gt; \n  ggplot(aes(x = subject_race, y = num_stops, fill = raw_result_of_contact_description)) +\n  geom_col(position = \"fill\") + labs(\n    title = \"San Francisco Results of Stops (2014-2018)\",\n    x = \"Race\",\n    y = \"Proportion of Stops\",\n    fill = \"Result of Stop\"\n  )\n\n\n\n\n\n\n\n\n\nThis table suggests that Black people are more likely to receive a Warning vs a Citation when compared to White people, and Hispanic people are about as likely as White people. This provides evidence against the idea that the SFPD is harsher on Black and Hispanic people.\nThus, based on this data investigation, though there are reasons to believe that the SFPD and SJPD are harsher on Black and Hispanic people, the evidence is not air-tight. Thus, I hope this data set continues to be updated so the public can continue holding police in California accountable.\n\n\nCode\ndbDisconnect(con_traffic, shutdown = TRUE)"
+  },
+  {
+    "objectID": "presentation.html#getting-up",
+    "href": "presentation.html#getting-up",
+    "title": "title of presentation",
+    "section": "Getting up",
+    "text": "Getting up\n\nTurn off alarm\nGet out of bed"
+  },
+  {
+    "objectID": "presentation.html#going-to-sleep",
+    "href": "presentation.html#going-to-sleep",
+    "title": "title of presentation",
+    "section": "Going to sleep",
+    "text": "Going to sleep\n\nlibrary(tidyverse)\n\nunclean_dh_data &lt;- read.csv(\"first_4_sem_dininghall_data.csv\")\n\n\nclean_dh_meat &lt;- unclean_dh_data |&gt;\n  mutate(date = (mdy(date))) |&gt;\n  filter(place %in%  \n  c(\"Frank\", \"Frary\", \"Malott\", \"Collins\", \"The Hoch\", \"McConnell\", \"Oldenborg\")) |&gt;\n  filter(date &lt; mdy(\"09/13/2025\")) |&gt;\n  group_by(place) |&gt;\n  summarize(counts = n()) |&gt;\n  mutate(place = fct_reorder(place, counts))\n\n\nggplot(clean_dh_meat, aes(x = place, y = counts, fill = place)) +\n  geom_col() +\n  labs(title = \"Meals at Dining Halls While Eating Meat\", \n  x = \"\", y = \"Total Meals at Dining Hall\") + theme_minimal() + theme(legend.position = \"none\") + coord_flip() +\n  scale_fill_manual(values = c(\"Frank\" = \"#4c85e0\", \"Frary\" = \"#0d46a1\", \"Malott\" = \"#056603\", \"Collins\" = \"#700620\", \"The Hoch\" = \"#ded03c\", \"McConnell\" = \"#db7f2e\", \"Oldenborg\" = \"#5ed1db\"))\n\n\n\n\n\n\n\n\nIn contrast, this bar chart shows the number of times I had meals at each of the dining halls while I was not eating meat, from mid September 2025 to May 2026.\n\nclean_dh_no_meat &lt;- unclean_dh_data |&gt;\n  mutate(date = (mdy(date))) |&gt;\n  filter(place %in%  \n  c(\"Frank\", \"Frary\", \"Malott\", \"Collins\", \"The Hoch\", \"McConnell\", \"Oldenborg\")) |&gt;\n  filter(date &gt;= mdy(\"09/13/2025\")) |&gt;\n  group_by(place) |&gt;\n  summarize(counts = n()) |&gt;\n  mutate(place = fct_reorder(place, counts))\n\n\nggplot(clean_dh_no_meat, aes(x = place, y = counts, fill = place)) +\n  geom_col() +\n  labs(title = \"Meals at Dining Halls While Not Eating Meat\", \n  x = \"\", y = \"Total Meals at Dining Hall\") + theme_minimal() + theme(legend.position = \"none\") + coord_flip() +\n  scale_fill_manual(values = c(\"Frank\" = \"#4c85e0\", \"Frary\" = \"#0d46a1\", \"Malott\" = \"#056603\", \"Collins\" = \"#700620\", \"The Hoch\" = \"#ded03c\", \"McConnell\" = \"#db7f2e\", \"Oldenborg\" = \"#5ed1db\"))\n\n\n\n\n\n\n\n\nAs I was much wiser in my sophomore year than I was in my first year, note the complete lack of Collins on this bar chart.\nThe following graph shows the proportion of times I had a meal at Pomona each week I was on campus when I was eating meat vs when I was not. I have data for 66 weeks. I was eating meat for 37 of these weeks and I was not eating meat for 29.\n(I was on campus for 6 weeks in the summer, during which Frary was the only open dining hall. Since I was eating meat during this period, I removed these 6 weeks to avoid artificially inflating the proportion of times I ate at Pomona each week while I was eating meat. The count of 66 weeks of data is after I removed the Frary only weeks.)\n\nsemi_clean_dh_no_summer &lt;- unclean_dh_data |&gt;\n  mutate(week_of = floor_date(mdy(date), unit = \"week\")) |&gt;\n  filter(!between(week_of, mdy(\"7/13/2025\"), mdy(\"8/17/2025\"))) |&gt;\n  group_by(week_of) |&gt;\n  summarize(on_camp = sum(place %in% c(\"Frank\", \"Frary\", \"Oldenborg\", \"Coop Fountain\")), on_camp_prop = on_camp/n()) |&gt;\n  mutate(pesc = if_else(week_of &gt;= mdy(\"09/13/2025\"), \"Not Eating Meat\", \"Eating Meat\"))\n\n\nggplot(semi_clean_dh_no_summer, aes(x = on_camp_prop, y = pesc, color = pesc)) +\n  geom_boxplot() +\n  labs(title = \"On-Pomona Meals Per Week (In-Session Academic Year Only)\", \n  x = \"Proportion of Meals at Pomona Per Week\", y = \"\") + theme_minimal() + theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\n\nsemi_clean_dh_no_summer |&gt;\n  group_by(pesc) |&gt;\n  summarize(ave_prop = mean(on_camp_prop))\n\n# A tibble: 2 × 2\n  pesc            ave_prop\n  &lt;chr&gt;              &lt;dbl&gt;\n1 Eating Meat        0.515\n2 Not Eating Meat    0.423\n\nsemi_clean_dh_no_summer |&gt;\n  group_by(pesc) |&gt;\n  summarize(ave_prop = mean(on_camp_prop)) |&gt;\n  summarize(ave_diff = diff(ave_prop))\n\n# A tibble: 1 × 1\n  ave_diff\n     &lt;dbl&gt;\n1  -0.0917\n\n\nWhen I was eating meat, I on average ate at Pomona for 0.515 of my meals each week, and when I was not eating meat, I on average ate at Pomona for 0.423 of my meals each week. The difference in these proportions is 0.0917.\nTo see if this difference in proportions could have happened by random chance, I will run a permutation test where I will simulate 1000 versions of myself that are equally committed to protesting Claremont McKenna.\nMy null hypothesis is that there is no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat. My alternative hypothesis is that there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat.\nFirst, I wrote a permute_data() function that will simulate one version of me. I previously calculated the proportion of meals I ate on Pomona each week for 66 weeks. This function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks where I was not eating meat.\n\npermute_data &lt;- function(rep, data) {\n  data |&gt;\n    select(pesc, on_camp_prop) |&gt;\n    mutate(on_camp_permute = sample(on_camp_prop, replace = FALSE)) |&gt;\n    group_by(pesc) |&gt;\n    summarize(obs_ave = mean(on_camp_prop),\n    permute_ave = mean(on_camp_permute),\n    ) |&gt;\n    summarize(\n      obs_ave_diff = diff(obs_ave),\n      permute_ave_diff = diff(permute_ave),\n    )\n}\n\n\nset.seed(16)\npermute_stats &lt;-\n  map(c(1:1000), permute_data, data = semi_clean_dh_no_summer) |&gt;\n  list_rbind()\n\npermute_stats |&gt;\n  ggplot(aes(x = permute_ave_diff)) +\n  geom_histogram() +\n  geom_vline(aes(xintercept = obs_ave_diff), color = \"#2aaaa2\") + \n  theme_minimal() +\n  labs(title = \"Null Sampling Distribution of Proportions\", \n  x = \"Difference in Proportion of Meals at Pomona Per Week Whan Eating Meat vs When Not\", y = \"Trials with this Difference in Proportion\")\n\n\n\n\n\n\n\n\n\npermute_stats |&gt;\n  summarize(\n    p_val = mean(permute_ave_diff &lt; obs_ave_diff)\n  )\n\n# A tibble: 1 × 1\n  p_val\n  &lt;dbl&gt;\n1 0.012"
+  },
+  {
+    "objectID": "presentation.html#collins-has-0-redeeming-qualities",
+    "href": "presentation.html#collins-has-0-redeeming-qualities",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Collins has 0 redeeming qualities",
+    "text": "Collins has 0 redeeming qualities\n\nThey messed up a quesadilla my first year\nI have refused to go there since"
+  },
+  {
+    "objectID": "presentation.html#i-have-reciepts",
+    "href": "presentation.html#i-have-reciepts",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "I have reciepts",
+    "text": "I have reciepts\n\nI collected data\nEvery meal I have eaten at the 5Cs\nWhich dining hall"
+  },
+  {
+    "objectID": "presentation.html#i-have-reciepts-1",
+    "href": "presentation.html#i-have-reciepts-1",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "I have reciepts",
+    "text": "I have reciepts\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn contrast, this bar chart shows the number of times I had meals at each of the dining halls while I was not eating meat, from mid September 2025 to May 2026.\n\n\n\n\n\n\n\n\n\nAs I was much wiser in my sophomore year than I was in my first year, note the complete lack of Collins on this bar chart.\nThe following graph shows the proportion of times I had a meal at Pomona each week I was on campus when I was eating meat vs when I was not. I have data for 66 weeks. I was eating meat for 37 of these weeks and I was not eating meat for 29.\n(I was on campus for 6 weeks in the summer, during which Frary was the only open dining hall. Since I was eating meat during this period, I removed these 6 weeks to avoid artificially inflating the proportion of times I ate at Pomona each week while I was eating meat. The count of 66 weeks of data is after I removed the Frary only weeks.)\n\n\n\n\n\n\n\n\n\n\n\n# A tibble: 2 × 2\n  pesc            ave_prop\n  &lt;chr&gt;              &lt;dbl&gt;\n1 Eating Meat        0.515\n2 Not Eating Meat    0.423\n\n\n# A tibble: 1 × 1\n  ave_diff\n     &lt;dbl&gt;\n1  -0.0917\n\n\nWhen I was eating meat, I on average ate at Pomona for 0.515 of my meals each week, and when I was not eating meat, I on average ate at Pomona for 0.423 of my meals each week. The difference in these proportions is 0.0917.\nTo see if this difference in proportions could have happened by random chance, I will run a permutation test where I will simulate 1000 versions of myself that are equally committed to protesting Claremont McKenna.\nMy null hypothesis is that there is no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat. My alternative hypothesis is that there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat.\nFirst, I wrote a permute_data() function that will simulate one version of me. I previously calculated the proportion of meals I ate on Pomona each week for 66 weeks. This function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks where I was not eating meat.\n\n\n\n\n\n\n\n\n\n\n\n# A tibble: 1 × 1\n  p_val\n  &lt;dbl&gt;\n1 0.012"
+  },
+  {
+    "objectID": "presentation.html#meals-in-first-2-years",
+    "href": "presentation.html#meals-in-first-2-years",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Meals in first 2 years",
+    "text": "Meals in first 2 years"
+  },
+  {
+    "objectID": "presentation.html#between-first-and-second-years",
+    "href": "presentation.html#between-first-and-second-years",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Between first and second years…",
+    "text": "Between first and second years…\n\nTook philosophy class\nDecided to stop eating meat for a year\nNoticed that it can be difficult to avoid eating meat at Pomona"
+  },
+  {
+    "objectID": "presentation.html#question",
+    "href": "presentation.html#question",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Question:",
+    "text": "Question:\nDo I personally tend to eat at Pomona less frequently when I have a dietary restriction of not eating meat?"
+  },
+  {
+    "objectID": "presentation.html#eda",
+    "href": "presentation.html#eda",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "EDA",
+    "text": "EDA"
+  },
+  {
+    "objectID": "presentation.html#eda-1",
+    "href": "presentation.html#eda-1",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "EDA",
+    "text": "EDA"
+  },
+  {
+    "objectID": "presentation.html#eda-2",
+    "href": "presentation.html#eda-2",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "EDA",
+    "text": "EDA"
+  },
+  {
+    "objectID": "presentation.html#eda-3",
+    "href": "presentation.html#eda-3",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "EDA",
+    "text": "EDA\n\n\n# A tibble: 2 × 2\n  pesc            ave_prop\n  &lt;chr&gt;              &lt;dbl&gt;\n1 Eating Meat        0.515\n2 Not Eating Meat    0.423\n\n\n# A tibble: 1 × 1\n  ave_diff\n     &lt;dbl&gt;\n1  -0.0917\n\n\n\nWhen I was eating meat, I on average ate at Pomona for 0.515 of my meals each week\n0.423 when not eating meat\nDifference in proportions is 0.0917"
+  },
+  {
+    "objectID": "presentation.html#random-chance",
+    "href": "presentation.html#random-chance",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Random chance?",
+    "text": "Random chance?\n\nSimulate 1000 of me\nNull hypothesis: no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat\nAlternative hypothesis: there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat"
+  },
+  {
+    "objectID": "presentation.html#random-chance-1",
+    "href": "presentation.html#random-chance-1",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Random chance?",
+    "text": "Random chance?\n\nI previously calculated the proportion of meals I ate on Pomona each week for 66 weeks\npermute_data() function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks I was not\nMap this function 1000 times"
+  },
+  {
+    "objectID": "presentation.html#random-chance-2",
+    "href": "presentation.html#random-chance-2",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Random chance?",
+    "text": "Random chance?\n\n\n\n# A tibble: 1 × 1\n  p_val\n  &lt;dbl&gt;\n1 0.012"
+  },
+  {
+    "objectID": "presentation.html#conclusion",
+    "href": "presentation.html#conclusion",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nReject null hypothesis"
+  },
+  {
+    "objectID": "presentation.html#conclusion-1",
+    "href": "presentation.html#conclusion-1",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nReject null hypothesis\nPhilosophy classes are great!"
+  },
+  {
+    "objectID": "presentation.html#conclusion-2",
+    "href": "presentation.html#conclusion-2",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Conclusion",
+    "text": "Conclusion\n\nReject null hypothesis\nPhilosophy classes are great!\nDo not go to Collins (they close at 6:30pm on weekends now???)"
   }
 ]
