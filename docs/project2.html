@@ -146,6 +146,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./project4.html"> 
 <span class="menu-text">Emotional Contagion Test Ethics</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./project5.html"> 
+<span class="menu-text">The SQL</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data Viz</span>
@@ -215,37 +219,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>R Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#   </span><span class="al">NOTE</span><span class="co">: For grading purposes, I believe I hit all requirements for the project</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># in the making of this first graph. I made a lot of other graphs, but you do not need to look at them to grade this!</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#I looked up "unlist()" to make the list of lists into a list with objects</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Source - https://www.r-bloggers.com/2023/08/the-unlist-function-in-r/</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>all_ars_bad <span class="ot">&lt;-</span> <span class="fu">as.character</span>(taylor_album_songs<span class="sc">$</span>lyrics) <span class="sc">|&gt;</span> <span class="fu">str_extract_all</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">b</span><span class="sc">\\</span><span class="st">w+(?&lt;!e)ars?</span><span class="sc">\\</span><span class="st">b"</span>)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>all_ars <span class="ot">&lt;-</span> all_ars_bad <span class="sc">|&gt;</span> <span class="fu">unlist</span>()</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># I looked up a function that would make the list into a data frame</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#source - https://www.geeksforgeeks.org/r-language/how-to-convert-a-list-to-a-dataframe-in-r/</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>all_ars_data <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">list</span>(<span class="at">raw_words =</span> all_ars)) <span class="sc">|&gt;</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lowercase_ars =</span> <span class="fu">str_to_lower</span>(raw_words)) <span class="sc">|&gt;</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">all_singular_ars =</span> <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(lowercase_ars, <span class="st">"s</span><span class="sc">\\</span><span class="st">b"</span>),<span class="fu">str_sub</span>(lowercase_ars, <span class="dv">1</span>, <span class="fu">str_length</span>(lowercase_ars)<span class="sc">-</span><span class="dv">1</span>), lowercase_ars)) <span class="sc">|&gt;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(all_singular_ars)<span class="sc">|&gt;</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">ar_counts =</span> <span class="fu">n</span>())</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_ars_data, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(all_singular_ars, ar_counts), <span class="at">y =</span> ar_counts)) <span class="sc">+</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#2aaaa2"</span>) <span class="sc">+</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">"Number of Times Words Rhyming with Car are Mentioned"</span>,</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Lyric"</span>,</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Number of Mentions"</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>all_ars_bad <span class="ot">&lt;-</span> <span class="fu">as.character</span>(taylor_album_songs<span class="sc">$</span>lyrics) <span class="sc">|&gt;</span> <span class="fu">str_extract_all</span>(<span class="st">"</span><span class="sc">\\</span><span class="st">b</span><span class="sc">\\</span><span class="st">w+(?&lt;!e)ars?</span><span class="sc">\\</span><span class="st">b"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>all_ars <span class="ot">&lt;-</span> all_ars_bad <span class="sc">|&gt;</span> <span class="fu">unlist</span>()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>all_ars_data <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">list</span>(<span class="at">raw_words =</span> all_ars)) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lowercase_ars =</span> <span class="fu">str_to_lower</span>(raw_words)) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">all_singular_ars =</span> <span class="fu">ifelse</span>(<span class="fu">str_detect</span>(lowercase_ars, <span class="st">"s</span><span class="sc">\\</span><span class="st">b"</span>),<span class="fu">str_sub</span>(lowercase_ars, <span class="dv">1</span>, <span class="fu">str_length</span>(lowercase_ars)<span class="sc">-</span><span class="dv">1</span>), lowercase_ars)) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(all_singular_ars)<span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">ar_counts =</span> <span class="fu">n</span>())</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(all_ars_data, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">fct_reorder</span>(all_singular_ars, ar_counts), <span class="at">y =</span> ar_counts)) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#2aaaa2"</span>) <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">"Number of Times Words Rhyming with Car are Mentioned"</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Lyric"</span>,</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Number of Mentions"</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/car-rhymes-mentioned-1.png" class="img-fluid figure-img" alt="Bar chart of the number of times Taylor Swift uses words rhyming with car, including car itself, in Taylor Swift's discography." width="672"></p>
 </figure>
 </div>
 </div>
@@ -280,7 +276,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/car-bar-rhymes-proportion-1.png" class="img-fluid figure-img" alt="Segmented bar chart showing the number of songs on each of Taylor Swift's albums and the number of songs on each album where Taylor Swift rhymes car with bar." width="672"></p>
 </figure>
 </div>
 </div>
@@ -334,7 +330,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/bar-mentions-in-car-songs-1.png" class="img-fluid figure-img" alt="Segmented bar chart showing the number of songs on each album where Taylor Swift mentions cars and the proportion of these songs that also mention bars." width="672"></p>
 </figure>
 </div>
 </div>
@@ -356,7 +352,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/car-mentions-in-bar-songs-1.png" class="img-fluid figure-img" alt="Segmented bar chart showing the number of songs on each album where Taylor Swift mentions bars and the proportion of these songs that also mention cars." width="672"></p>
 </figure>
 </div>
 </div>
@@ -393,7 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/scores-of-songs-1.png" class="img-fluid figure-img" alt="Box and whisker plot comparing distributions of the danceability, loudness, acousticness, instrumentalness, and valence scores that Taylor Swift songs that rhyme car with bar have versus Taylor Swift songs that do not rhyme car with bar have." width="672"></p>
 </figure>
 </div>
 </div>
@@ -422,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="project2_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="project2_files/figure-html/cars-vs-bars-mentions-1.png" class="img-fluid figure-img" alt="Scatterplot showing the number of car mentions in a certain song verses the number of bar mentions in the song." width="672"></p>
 </figure>
 </div>
 </div>

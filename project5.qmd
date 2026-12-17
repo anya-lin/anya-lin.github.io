@@ -67,6 +67,10 @@ GROUP BY subject_race, date;
 ```
 
 ```{r}
+#| label: ca-highway-patrol-stops
+#| fig-alt: "Dot plot over time showing how many people of a given race were stopped each day from 2010 to 2016 by the CA highway patrol."
+#| warning: false
+
 ca_how_many_stops |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
   geom_point() + labs(
     title = "Daily Stops in California From ~2010-2016",
@@ -81,6 +85,10 @@ This plot suggests that on any given day, a White person is the most likely to b
 The following plots zoom in on stops made by the SJPD or SFPD:
 
 ```{r}
+#| label: sj-highway-patrol-stops
+#| fig-alt: "Dot plot over time showing how many people of a given race were stopped each day from 2014 to 2018 by the SJPD."
+#| warning: false
+
 sj_how_many_stops |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
   geom_point() + labs(
     title = "Daily Stops by SJPD From ~2014-2018",
@@ -103,6 +111,11 @@ GROUP BY subject_race, date;
 ```
 
 ```{r}
+#| label: sf-highway-patrol-stops
+#| fig-alt: "Dot plot over time showing how many people of a given race were stopped each day from 2007 to 2017 by the SFPD."
+#| warning: false
+
+
 sf_how_many_stops |> ggplot(aes(x = date, y = num_stops, color = subject_race)) +
   geom_point() + labs(
     title = "Daily Stops by SFPD From ~2007-2017",
@@ -194,6 +207,10 @@ GROUP BY subject_race, contraband_found;
 ```
 
 ```{r}
+#| label: sj-contraband
+#| fig-alt: "Segmented bar chart showing the proportion of searches where contraband was found in searches conducted by the SJPD for each race."
+#| warning: false
+
 sj_contraband_info |> ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +
   geom_col(position = "fill") + labs(
     title = "SJ Proportion of Contraband Found in Conducted Searches (2014-2018)",
@@ -215,6 +232,10 @@ GROUP BY subject_race, contraband_found;
 ```
 
 ```{r}
+#| label: sf-contraband
+#| fig-alt: "Segmented bar chart showing the proportion of searches where contraband was found in searches conducted by the SFPD for each race."
+#| warning: false
+
 sf_contraband_info |> ggplot(aes(x = subject_race, y = num_stops, fill = as.factor(contraband_found))) +
   geom_col(position = "fill") + labs(
     title = "SF Proportion of Contraband Found in Conducted Searches (2007-2017)",
@@ -244,6 +265,10 @@ ORDER BY prop_stops DESC;
 ```
 
 ```{r}
+#| label: sf-stop-results
+#| fig-alt: "Segmented bar chart showing the proportion of stops that resulted in a specific action, for example, a citation or a warning, for each race."
+#| warning: false
+
 sf_results |> 
   ggplot(aes(x = subject_race, y = num_stops, fill = raw_result_of_contact_description)) +
   geom_col(position = "fill") + labs(

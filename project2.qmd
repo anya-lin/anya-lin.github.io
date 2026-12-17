@@ -50,17 +50,14 @@ In order to investigate this very pressing research question, I am looking at da
 
 First, to see if this critiscim might hold weight, I am interested in the number of times Taylor Swift song lyrics contain words that rhyme with car. The following plot summarizes this:
 ```{r}
-#   NOTE: For grading purposes, I believe I hit all requirements for the project
-# in the making of this first graph. I made a lot of other graphs, but you do not need to look at them to grade this!
+#| label: car-rhymes-mentioned
+#| fig-alt: "Bar chart of the number of times Taylor Swift uses words rhyming with car, including car itself, in Taylor Swift's discography."
+#| warning: false
 
-#I looked up "unlist()" to make the list of lists into a list with objects
-# Source - https://www.r-bloggers.com/2023/08/the-unlist-function-in-r/
+
 all_ars_bad <- as.character(taylor_album_songs$lyrics) |> str_extract_all("\\b\\w+(?<!e)ars?\\b")
 
 all_ars <- all_ars_bad |> unlist()
-
-# I looked up a function that would make the list into a data frame
-#source - https://www.geeksforgeeks.org/r-language/how-to-convert-a-list-to-a-dataframe-in-r/
 
 all_ars_data <- as.data.frame(list(raw_words = all_ars)) |>
   mutate(lowercase_ars = str_to_lower(raw_words)) |>
@@ -102,6 +99,11 @@ car_bar_data <- taylor_album_songs |>
 First, we will determine how frequently Taylor Swift rhymes car with bar per album.
 
 ```{r}
+#| label: car-bar-rhymes-proportion
+#| fig-alt: "Segmented bar chart showing the number of songs on each of Taylor Swift's albums and the number of songs on each album where Taylor Swift rhymes car with bar."
+#| warning: false
+
+
 ggplot(car_bar_data, aes(x = fct_relevel(album_name, album_levels), fill = car_bar)) +
 geom_bar() +
 labs(
@@ -130,6 +132,10 @@ I happen to know that all of the 7 times that car and bar were mentioned in the 
 
 
 ```{r}
+#| label: bar-mentions-in-car-songs
+#| fig-alt: "Segmented bar chart showing the number of songs on each album where Taylor Swift mentions cars and the proportion of these songs that also mention bars."
+#| warning: false
+
 ggplot(filter(car_bar_data, car), aes(x = fct_relevel(album_name, album_levels), fill = car_bar)) +
 geom_bar() +
 labs(
@@ -146,6 +152,10 @@ This plot suggests that Taylor frequently mentions cars without feeling the need
 This second plot only considers songs where Taylor Swift mentions bars. If a box is blue, it means that bar was mentioned as a rhyme for car, and if a box is red, it means that bar was mentioned independently, with no mention of car. 
 
 ```{r}
+#| label: car-mentions-in-bar-songs
+#| fig-alt: "Segmented bar chart showing the number of songs on each album where Taylor Swift mentions bars and the proportion of these songs that also mention cars."
+#| warning: false
+
 ggplot(filter(car_bar_data, bar), aes(x = fct_relevel(album_name, album_levels), fill = car_bar)) +
 geom_bar() +
 labs(
@@ -168,6 +178,11 @@ This table clearly shows that very few Taylor Swift songs actually feature car-b
 However, I do not believe that repeatedly rhyming cars with bars is in itself a problem. Instead, critics usually complain that rhyming cars with bars is indicative of lazy songwriting. Thus, if rhyming cars with bars is truly a valid critique, we would expect Taylor's songs that rhyme cars with bars to be less musically diverse than Taylor's songs that do not rhyme cars with bars. In the next plot, we will compare the spread of 5 different scores for Taylor Swift songs that rhyme car with bar, and those that don't.
 
 ```{r}
+#| label: scores-of-songs
+#| fig-alt: "Box and whisker plot comparing distributions of the danceability, loudness, acousticness, instrumentalness, and valence scores that Taylor Swift songs that rhyme car with bar have versus Taylor Swift songs that do not rhyme car with bar have."
+#| warning: false
+
+
 longer_car_bar_data <- car_bar_data |>
   pivot_longer(cols = c(danceability, loudness, acousticness, instrumentalness, valence),  names_to = "what_var" , values_to = "what_val")
 
@@ -189,6 +204,10 @@ This does not provide strong data to suggest that rhyming cars with bars greatly
 
 If one is interested in how frequently Taylor Swift mentions cars or bars in the songs where she does, this graphic provides a visualization:
 ```{r}
+#| label: cars-vs-bars-mentions
+#| fig-alt: "Scatterplot showing the number of car mentions in a certain song verses the number of bar mentions in the song."
+#| warning: false
+
 how_many_cars_and_bars_data <- taylor_album_songs |>
   mutate(how_many_car = str_count(lyrics, "\\b[Cc]ars?\\b")) |>
   mutate(how_many_bar = str_count(lyrics, "\\b[Bb]ars?\\b")) |>

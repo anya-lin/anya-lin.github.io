@@ -34,6 +34,11 @@ I am using my own data that I have been collecting since I started college. I am
 This bar chart shows the number of times I had meals at each of the dining halls from August 2024 to mid September 2025 (before I committed to disproving my philosophy professor).
 
 ```{r}
+#| label: meat-dining-hall-visits
+#| fig-alt: "Bar chart showing the number of times I ate at a specific dining hall at the 5Cs while eating meat. We see that I ate at a Pomona dining hall most frequently, followed by a non-Pomona dining hall, and then a Pomona dining hall."
+#| warning: false
+
+
 library(tidyverse)
 
 unclean_dh_data <- read.csv("first_4_sem_dininghall_data.csv")
@@ -59,6 +64,11 @@ ggplot(clean_dh_meat, aes(x = place, y = counts, fill = place)) +
 In contrast, this bar chart shows the number of times I had meals at each of the dining halls while I was not eating meat, from mid September 2025 to May 2026.
 
 ```{r}
+#| label: no-meat-dining-hall-visits
+#| fig-alt: "Bar chart showing the number of times I ate at a specific dining hall at the 5Cs while not eating meat. We see that I ate at a non-Pomona dining hall most frequently, followed by a Pomona dining hall, and then a non-Pomona dining hall."
+#| warning: false
+
+
 clean_dh_no_meat <- unclean_dh_data |>
   mutate(date = (mdy(date))) |>
   filter(place %in%  
@@ -83,6 +93,11 @@ The following graph shows the proportion of times I had a meal at Pomona each we
 (I was on campus for 6 weeks in the summer, during which Frary was the only open dining hall. Since I was eating meat during this period, I removed these 6 weeks to avoid artificially inflating the proportion of times I ate at Pomona each week while I was eating meat. The count of 66 weeks of data is after I removed the Frary only weeks.)
 
 ```{r}
+#| label: pomona-non-pomona-proportion-spread-comparison
+#| fig-alt: "Box and whisker plot showing the spread of proportion of times I ate at Pomona each week while I was eating meat vs while I was not eating meat. We see that the median proportion of meals I would eat at Pomona per week while I was eating meat was higher than the median proportion when I was not eating meat."
+#| warning: false
+
+
 semi_clean_dh_no_summer <- unclean_dh_data |>
   mutate(week_of = floor_date(mdy(date), unit = "week")) |>
   filter(!between(week_of, mdy("7/13/2025"), mdy("8/17/2025"))) |>
@@ -140,6 +155,11 @@ permute_data <- function(rep, data) {
 Next, since I want to simulate many different versions of me, the following code uses the map() function to execute the above permute_data() function 1000 times. I then graph the results of the simulation.
 
 ```{r}
+#| label: null-sampling-distribution
+#| fig-alt: "Histogram showing the simulated null sampling distribution of the average difference in the proportion of times I ate at Pomona when I was eating meat and when I was not. We see that results as or more extreme as those we observed are very unlikely."
+#| warning: false
+
+
 set.seed(16)
 permute_stats <-
   map(c(1:1000), permute_data, data = semi_clean_dh_no_summer) |>
