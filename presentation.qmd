@@ -14,12 +14,12 @@ execute:
   message: false
 ---
 
-## Collins has 0 redeeming qualities
+## Nobody likes Collins
 
 - They messed up a quesadilla my first year
 - I have refused to go there since
 
-## I have reciepts
+## I have proof
 
 - I collected data
 - Every meal I have eaten at the 5Cs
@@ -51,17 +51,17 @@ ggplot(clean_dh, aes(x = place, y = counts, fill = place)) +
 ```
 
 
-## Between first and second years...
+## Change in diet
 
 - Took philosophy class
-- Decided to stop eating meat for a year
+- Decided to stop eating meat for academic year
 - Noticed that it can be difficult to avoid eating meat at Pomona
 
 ## Question:
 
 Do I personally tend to eat at Pomona less frequently when I have a dietary restriction of not eating meat?
 
-## EDA
+## Data exploration
 
 ```{r}
 unclean_dh_data <- read.csv("first_4_sem_dininghall_data.csv")
@@ -84,7 +84,7 @@ ggplot(clean_dh_meat, aes(x = place, y = counts, fill = place)) +
   scale_fill_manual(values = c("Frank" = "#4c85e0", "Frary" = "#0d46a1", "Malott" = "#056603", "Collins" = "#700620", "The Hoch" = "#ded03c", "McConnell" = "#db7f2e", "Oldenborg" = "#5ed1db"))
 ```
 
-## EDA
+## Data exploration
 
 ```{r}
 #| label: no-meat-dining-hall-visits
@@ -109,7 +109,13 @@ ggplot(clean_dh_no_meat, aes(x = place, y = counts, fill = place)) +
   scale_fill_manual(values = c("Frank" = "#4c85e0", "Frary" = "#0d46a1", "Malott" = "#056603", "Collins" = "#700620", "The Hoch" = "#ded03c", "McConnell" = "#db7f2e", "Oldenborg" = "#5ed1db"))
 ```
 
-## EDA
+## Data exploration
+- 66 weeks of data
+- 37 weeks eating meat
+- 29 weeks not eating meat
+- Calculated proportion of meals at Pomoma each week
+
+## Data exploration
 
 
 ```{r}
@@ -133,7 +139,7 @@ ggplot(semi_clean_dh_no_summer, aes(x = on_camp_prop, y = pesc, color = pesc)) +
 
 ```
 
-## EDA
+## Data exploration
 ```{r}
 semi_clean_dh_no_summer |>
   group_by(pesc) |>
@@ -150,14 +156,14 @@ semi_clean_dh_no_summer |>
 - Difference in proportions is 0.0917
 
 ## Random chance?
-- Simulate 1000 of me
+- Simulate 1000 outcomes
 
 - Null hypothesis: no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat
-- Alternative hypothesis: there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat
+
 
 
 ## Random chance?
-- I previously calculated the proportion of meals I ate on Pomona each week for 66 weeks
+- Already have proportion of meals I ate on Pomona each week for 66 weeks
 - permute_data() function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks I was not
 - Map this function 1000 times
 
@@ -211,11 +217,14 @@ permute_stats |>
 ## Conclusion
 - Reject null hypothesis
 
-## Conclusion
-- Reject null hypothesis
-- Philosophy classes are great!
 
 ## Conclusion
 - Reject null hypothesis
-- Philosophy classes are great!
+- More input can be solicited from people with dietary restrictions
+
+## Conclusion
+- Reject null hypothesis
+- More input can be solicited from people with dietary restrictions
 - Do not go to Collins (they close at 6:30pm on weekends now???)
+
+## Thank you!

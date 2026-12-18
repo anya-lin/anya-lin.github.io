@@ -151,14 +151,14 @@
     "href": "presentation.html#random-chance",
     "title": "Avoiding Eating Meat at Pomona",
     "section": "Random chance?",
-    "text": "Random chance?\n\nSimulate 1000 of me\nNull hypothesis: no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat\nAlternative hypothesis: there is an association between the proportion of times I eat at Pomona each week and whether or not I am eating meat"
+    "text": "Random chance?\n\nSimulate 1000 outcomes\nNull hypothesis: no association between the proportion of times I eat at Pomona each week and whether or not I am eating meat"
   },
   {
     "objectID": "presentation.html#random-chance-1",
     "href": "presentation.html#random-chance-1",
     "title": "Avoiding Eating Meat at Pomona",
     "section": "Random chance?",
-    "text": "Random chance?\n\nI previously calculated the proportion of meals I ate on Pomona each week for 66 weeks\npermute_data() function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks I was not\nMap this function 1000 times"
+    "text": "Random chance?\n\nAlready have proportion of meals I ate on Pomona each week for 66 weeks\npermute_data() function will randomly assign 37 of these weeks to be weeks where I was eating meat and 29 of these to be weeks I was not\nMap this function 1000 times"
   },
   {
     "objectID": "presentation.html#random-chance-2",
@@ -179,13 +179,76 @@
     "href": "presentation.html#conclusion-1",
     "title": "Avoiding Eating Meat at Pomona",
     "section": "Conclusion",
-    "text": "Conclusion\n\nReject null hypothesis\nPhilosophy classes are great!"
+    "text": "Conclusion\n\nReject null hypothesis\nMore input can be solicited from people with dietary restrictions"
   },
   {
     "objectID": "presentation.html#conclusion-2",
     "href": "presentation.html#conclusion-2",
     "title": "Avoiding Eating Meat at Pomona",
     "section": "Conclusion",
-    "text": "Conclusion\n\nReject null hypothesis\nPhilosophy classes are great!\nDo not go to Collins (they close at 6:30pm on weekends now???)"
+    "text": "Conclusion\n\nReject null hypothesis\nMore input can be solicited from people with dietary restrictions\nDo not go to Collins (they close at 6:30pm on weekends now???)"
+  },
+  {
+    "objectID": "presentation.html#nobody-likes-collins",
+    "href": "presentation.html#nobody-likes-collins",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Nobody likes Collins",
+    "text": "Nobody likes Collins\n\nThey messed up a quesadilla my first year\nI have refused to go there since"
+  },
+  {
+    "objectID": "presentation.html#data-exploration",
+    "href": "presentation.html#data-exploration",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Data exploration",
+    "text": "Data exploration"
+  },
+  {
+    "objectID": "presentation.html#data-exploration-1",
+    "href": "presentation.html#data-exploration-1",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Data exploration",
+    "text": "Data exploration"
+  },
+  {
+    "objectID": "presentation.html#data-exploration-2",
+    "href": "presentation.html#data-exploration-2",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Data exploration",
+    "text": "Data exploration\n\n66 weeks of data\n37 weeks eating meat\n29 weeks not eating meat\nCalculated proportion of meals at Pomoma each week"
+  },
+  {
+    "objectID": "presentation.html#data-exploration-3",
+    "href": "presentation.html#data-exploration-3",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Data exploration",
+    "text": "Data exploration"
+  },
+  {
+    "objectID": "presentation.html#i-have-proof",
+    "href": "presentation.html#i-have-proof",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "I have proof",
+    "text": "I have proof\n\nI collected data\nEvery meal I have eaten at the 5Cs\nWhich dining hall"
+  },
+  {
+    "objectID": "presentation.html#change-in-diet",
+    "href": "presentation.html#change-in-diet",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Change in diet",
+    "text": "Change in diet\n\nTook philosophy class\nDecided to stop eating meat for academic year\nNoticed that it can be difficult to avoid eating meat at Pomona"
+  },
+  {
+    "objectID": "presentation.html#data-exploration-4",
+    "href": "presentation.html#data-exploration-4",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Data exploration",
+    "text": "Data exploration\n\n\n# A tibble: 2 × 2\n  pesc            ave_prop\n  &lt;chr&gt;              &lt;dbl&gt;\n1 Eating Meat        0.515\n2 Not Eating Meat    0.423\n\n\n# A tibble: 1 × 1\n  ave_diff\n     &lt;dbl&gt;\n1  -0.0917\n\n\n\nWhen I was eating meat, I on average ate at Pomona for 0.515 of my meals each week\n0.423 when not eating meat\nDifference in proportions is 0.0917"
+  },
+  {
+    "objectID": "presentation.html#thank-you",
+    "href": "presentation.html#thank-you",
+    "title": "Avoiding Eating Meat at Pomona",
+    "section": "Thank you!",
+    "text": "Thank you!"
   }
 ]
