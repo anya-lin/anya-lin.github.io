@@ -54,8 +54,10 @@ First, to see if this critiscim might hold weight, I am interested in the number
 #| fig-alt: "Bar chart of the number of times Taylor Swift uses words rhyming with car, including car itself, in Taylor Swift's discography."
 #| warning: false
 
-
-all_ars_bad <- as.character(taylor_album_songs$lyrics) |> str_extract_all("\\b\\w+(?<!e)ars?\\b")
+all_ars_bad <- taylor_album_songs |>
+mutate(lyrics = as.character(lyrics)) |>
+select(lyrics) |>
+str_extract_all("\\b\\w+(?<!e)ars?\\b")
 
 all_ars <- all_ars_bad |> unlist()
 

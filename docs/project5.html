@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>The SQL – Anya Lin</title>
+<title>Traffic Stops – Anya Lin</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -143,13 +143,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Avoiding Meat at Pomona</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./project4.html"> 
-<span class="menu-text">Emotional Contagion Test Ethics</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="./project5.html" aria-current="page"> 
-<span class="menu-text">The SQL</span></a>
+<span class="menu-text">Traffic Stops</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-discussions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Discussions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-discussions">    
+        <li>
+    <a class="dropdown-item" href="./project4.html">
+ <span class="dropdown-text">Emotional Contagion Test Ethics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./presentation.html">
+ <span class="dropdown-text">Avoiding Eating Meat at Pomona</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data Viz</span>
@@ -182,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">The SQL</h1>
+<h1 class="title">Traffic Stops</h1>
 </div>
 
 
@@ -222,8 +233,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>I am interested in how police officers in the Bay Area conduct traffic stops. I am focusing on San Fracisco and San Jose. Specifically, I am wondering if after stopping someone, the SJPD and SFPD tend to be harsher towards Black and Hispanic people when compared to White people. To do this, I am using the data from the “ca_statewide_2023_01_26,” “ca_san_jose_2020_04_01,” and “ca_san_francisco_2020_04_01” data tables from the <a href="https://openpolicing.stanford.edu/">Stanford Open Policing Project</a>.</p>
-<p>First, to get an idea of the data, I created one plot for the SJPD and one for the SFPD. These plots show the number of times someone from a certain race was stopped for every day we have data for. I also created a plot for the entire state of California to see how SJ and SF compare to the state in terms of raw numbers of stops.</p>
+<p>I am interested in how police officers in the Bay Area conduct traffic stops. I am focusing on San Fracisco and San Jose. Specifically, I am wondering if after stopping someone, the SJPD and SFPD tend to be harsher towards Black and Hispanic people when compared to White people. To do this, I am using the data from the “ca_statewide_2023_01_26,” “ca_san_jose_2020_04_01,” and “ca_san_francisco_2020_04_01” data tables from the <a href="https://openpolicing.stanford.edu/">Stanford Open Policing Project</a>. I found this data through the paper, <a href="https://pubmed.ncbi.nlm.nih.gov/32367028/">A large-scale analysis of racial disparities in police stops across the United States</a>, cited at the end of this page (1).</p>
+<p>First, to get an idea of the data, I created one plot for the SJPD and one for the SFPD. These plots show the number of times someone from a certain race was stopped for every day we have data for. I also created a plot for the CA Highway Patrol to see how SJPD and SFPD compare to the CA Highway Patrol in terms of raw numbers of stops.</p>
 <div class="cell" data-output.var="ca_how_many_stops">
 <details class="code-fold">
 <summary>Code</summary>
@@ -265,8 +276,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>This plot suggests that on any given day, a White person is the most likely to be stopped at a traffic stop in the state of California, followed by a Hispanic person. It is not as clear how likely it is for a Black or an AAPI person to be stopped, but it is much less likely for them to be stopped than a White or Hispanic person.</p>
-<p>The following plots zoom in on stops made by the SJPD or SFPD:</p>
+<p>This plot suggests that when the CA Highway Patrol stops a person, it is most likely that the person they stop is White, followed by Hispanic. It is less likely that the person they stop is Black or AAPI. (The plot alone does not suggest that a single White person is more likely to get stopped than a single AAPI person. It is possible that the number of traffic stops for each race is proportional to the number of people of that race who live in California. In this case, every person would have the same chance of getting stopped by the highway patrol, regardless of their race.)</p>
+<p>Shifting away from the CA Highway Patrol, the following plots look at stops made by the SJPD or SFPD:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -316,18 +327,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>These plots suggest that White people are the most likely to get stopped in a traffic stop by the SFPD, but Hispanic people are most likely to get stopped in a traffic stop by the SJPD. This seems a little strange, since (using 2016 because it is in both data sets), while it is true that White people made up a larger proportion of the population in San Fransisco in 2016: 42.0% White and 15.1% Hispanic <a href="https://www.bscc.ca.gov/wp-content/uploads/Demographic-Reference-Data-San-Francisco.pdf">(San Francisco County)</a>, White people also made up a larger share of the population of San Jose in 2016: 31.8% White and 24.6% Hispanic population <a href="https://datacommons.org/place/geoId/0668000?category=Demographics">(Data Commons by Google)</a>. Though compared to San Francisco, Hispanic people made up more of the population in San Jose, if everyone were equally likely to be stopped in a Traffic Stop, we would still expect more White people than Hispanic people to be stopped in San Jose.</p>
-<p>Also interestingly, it seems like overtime, SJPD may have trended towards stopping fewer Hispanic people and SFPD may have trended towards stopping fewer White people (though these graphs are very condensed, so it is hard to know for sure just by looking at them).</p>
-<p>To clearly see the proportions of people from all races that were stopped by both police forces, we can look at the following SQL tables:</p>
+<p>This plot suggests that when the SFPD stops a person, it is most likely that the person they stop is White, but when the SJPD stops a person, it is most likely that the person they stop is Hispanic. This seems a little strange, since (using 2016 because it is in both data sets), while it is true that White people made up a larger proportion of the population in San Fransisco in 2016: 42.0% White and 15.1% Hispanic <a href="https://www.bscc.ca.gov/wp-content/uploads/Demographic-Reference-Data-San-Francisco.pdf">(San Francisco County)</a>, White people also made up a larger share of the population of San Jose in 2016: 31.8% White and 24.6% Hispanic population <a href="https://datacommons.org/place/geoId/0668000?category=Demographics">(Data Commons by Google)</a>. Though compared to San Francisco, Hispanic people made up more of the population in San Jose, if everyone were equally likely to be stopped in a traffic stop, we would still expect more White people than Hispanic people to be stopped in San Jose.</p>
+<p>Interestingly, it seems like overtime, SJPD trended towards stopping fewer Hispanic people and SFPD trended towards stopping fewer White people (though these graphs are very condensed, so it is hard to know for sure just by looking at them). However it is unclear whether this trend is due to a change in policing practices, or if people just happened to become better drivers.</p>
+<p><strong>Proportions of People from Different Races Stopped</strong></p>
+<p>To clearly see the proportions of people from all races that were stopped by each of the two police forces, we can look at the following SQL tables:</p>
 <p>This table shows the number of people of each race who have been stopped in a traffic stop by the SJPD in the data set. The “prop_stops” column tells us the proportion of traffic stops where the given race of person was stopped vs all people stopped in traffic stops.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race,</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="dv">152834</span> <span class="kw">AS</span> prop_stops</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> num_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> subject_race, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> ( <span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> ca_san_jose_2020_04_01 ) <span class="kw">AS</span> prop_stops</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> num_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -378,11 +389,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race,</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="dv">905070</span> <span class="kw">AS</span> prop_stops</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> num_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> subject_race, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> ( <span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> ca_san_francisco_2020_04_01 ) <span class="kw">AS</span> prop_stops</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> num_stops <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -425,7 +435,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This confirms that in San Jose, though Hispanic people do not make up a majority of the population, the SJPD stops Hispanic people in traffic stops a majority of times. San Francsisco does not seem to have this discrepancy between the proportion of Hispanic people in the San Francisco population and the proportion of traffic stops that stop Hispanic people.</p>
-<p>Though it is strange that the SJPD has this discrepancy in proportions of who they choose to stop, I am more interested in what happens after a traffic stop has started. Do the SJPD and SFPD treat everyone with the same level of harshness?</p>
+<p>However, this data does not necessarily suggest that the SJPD are racially biased, as it is possible that there is a genuine difference in how people from different races drive. Thus, I am more interested in what happens after a traffic stop has started. Do the SJPD and SFPD treat everyone with the same level of harshness?</p>
 <p>To compare the two regions, I will look at the times where a traffic stop resulted in the officer conducting a search.</p>
 <p>First, looking at the SJPD’s data, this table tells us the number of times that officers chose to or to not conduct a search (when “search_conducted” is 0, no search was conducted, and when “search_conducted” is 1, a search was conducted). The “prop_stops” column tells us the proportion of times that a search was conducted when the SJPD stopped a person of the given race.</p>
 <div class="cell">
@@ -433,7 +443,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span>  subject_race, search_conducted,</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> num_stops,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops <span class="co">-- I asked AI how to do this line</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> subject_race) <span class="kw">AS</span> prop_stops </span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_jose_2020_04_01</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> subject_race <span class="op">!=</span> <span class="st">'NA'</span> <span class="kw">AND</span> search_conducted <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> subject_race, search_conducted</span>
@@ -606,6 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>This table suggests that after stopping a person, the SFPD are most likely to conduct a search on a Black person, then on a Hispanic person, then on an AAPI person, and then on a White person.</p>
 <p>Comparing the proportions from the two tables suggests that the SJPD are in general more likely to conduct searches.</p>
+<p><strong>Contraband Search “Hit Rate” Analysis</strong></p>
 <p>In order to determine if the higher number of searches happened to Black and Hispanic people unfairly, I want to look at how many of these searches found contraband. My theory is that if the officers are harsher towards Black and Hispanic people, then the proportion of times that officers find contraband when conducting a search will be lower for Black and Hispanic people than White people, since this would imply that officers are more likely to conduct searches on Black and Hispanic people based on less evidence. Thus, the following bar charts show the proportion of times contraband was found when officers on the SJPD or SFPD chose to do a search.</p>
 <div class="cell" data-output.var="sj_contraband_info">
 <details class="code-fold">
@@ -666,7 +677,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>There is not anything immediately suspicious with SJPD’s plots, as there seems to be a similar chance of finding contraband when conducting a search for all races. However, it does look like the proportion of searches where the SFPD find contraband is significantly smaller for Black and Hispanic people vs AAPI and White people, suggesting that the SFPD likely treats Black and Hispanic people harsher than White people at traffic stops.</p>
-<p>To do one more investigation, I am interested in what the results of traffic stops tend to be for different races when stopped by the SFPD.</p>
+<p><strong>Resulting Action from a Traffic Stop by SFPD</strong></p>
+<p>Due the the contraband data, I want to further investigate the SFPD. I am interested in what the results of traffic stops tend to be for different races when stopped by the SFPD.</p>
 <div class="cell" data-output.var="sf_results">
 <details class="code-fold">
 <summary>Code</summary>
@@ -701,13 +713,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>This table suggests that Black people are more likely to receive a Warning vs a Citation when compared to White people, and Hispanic people are about as likely as White people. This provides evidence against the idea that the SFPD is harsher on Black and Hispanic people.</p>
-<p>Thus, based on this data investigation, though there are reasons to believe that the SFPD and SJPD are harsher on Black and Hispanic people, the evidence is not air-tight. Thus, I hope this data set continues to be updated so the public can continue holding police in California accountable.</p>
+<p>Thus, based solely on this data investigation, it is difficult to make a claim about the potential racial biases of the SJPD or SFPD. Data about the proportion of contraband found in conducted searches suggest that the SFPD are more racially biased against Black and Hispanic people than the SJPD. However, data about the resulting action from a stop by the SFPD provides evidence suggesting that the SFPD may actually treat Black and Hispanic people less harshly than White people. Thus, this data may need to be explored through other avenues in order to make a stronger claim about the potential racial biases of the SJPD or SFPD.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<ol type="1">
+<li>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al.&nbsp;2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour.</li>
+</ol>
 
 
 

@@ -10,9 +10,12 @@ website:
         text: Home
       - project2.qmd
       - project3.qmd
-      - project4.qmd
       - project5.qmd
-      - presentation.qmd
+      - text: Discussions
+        menu:
+          - project4.qmd
+          - href: presentation.qmd
+
       - text: Data Viz
         menu:
           - href: tidy1.qmd
