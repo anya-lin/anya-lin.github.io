@@ -30,7 +30,6 @@ data("taylor_album_songs")
 
 This processed data comes from the [taylor R Package](https://cran.r-project.org/web/packages/taylor/index.html), authored and maintained by W. Jake Thompson. Data originally came from [Genius](https://docs.genius.com/) and the [Spotify API](https://developer.spotify.com/documentation/web-api). I learned about this data from [TidyTuesday's 2023-10-17 project](https://github.com/rfordatascience/tidytuesday/blob/main/data/2023/2023-10-17/readme.md). 
 
-Continuing with my Data Visualization from Project 1, here, I will look at Taylor Swift song lyrics.
 
 
 

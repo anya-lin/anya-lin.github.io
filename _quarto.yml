@@ -6,17 +6,12 @@ website:
   title: "Anya Lin"
   navbar:
     left:
-      - href: index.qmd
-        text: Home
       - project2.qmd
       - project3.qmd
       - project5.qmd
-      - text: Discussions
-        menu:
-          - project4.qmd
-          - href: presentation.qmd
+      - project4.qmd
 
-      - text: Data Viz
+      - text: Tidy Tuesday
         menu:
           - href: tidy1.qmd
           - href: tidy2.qmd
